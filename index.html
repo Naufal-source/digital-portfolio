@@ -543,7 +543,9 @@ body.pf-opened #pf-zoom,body.pf-opened #pf-wrap .pf-eyebrow,body.pf-opened #pf-w
 a.pf-btn{text-decoration:none}
 .pf-btn-alt{background:transparent;color:var(--blue);box-shadow:inset 0 0 0 1.5px rgba(40,100,235,.55)}
 .pf-btn-alt:hover{background:rgba(40,100,235,.08);box-shadow:inset 0 0 0 1.5px var(--blue)}
+#p-panel-projects #carousel-projects .pf-proj:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 15px)}
 @media (max-width:720px){#p-panel-projects #carousel-projects{grid-template-columns:1fr}}
+@media (max-width:720px){#p-panel-projects #carousel-projects .pf-proj:last-child:nth-child(odd){width:auto}}
 </style>
 
 <style id="motion-v13">
@@ -622,6 +624,13 @@ a.pf-btn{text-decoration:none}
 .exp-chip{position:absolute;left:8px;top:8px;z-index:3;padding:3px 7px;border-radius:99px;font:800 7px Inter,sans-serif;letter-spacing:.14em;color:#fde68a;background:rgba(15,10,10,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .pfs-chip{color:#fff;background:rgba(40,100,235,.9)}
 @media (prefers-reduced-motion:reduce){.exp-logo,.pfs-bob,.exp-shine{animation:none!important}}
+</style>
+<style id="folder-v15">
+/* Saat kursor di atas folder, lembar preview keluar sedikit dari folder */
+.ref-folder-card>div:nth-child(2){overflow:visible!important}
+.ref-folder-sheet{z-index:5;transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s}
+.ref-folder-card:hover .ref-folder-sheet{transform:translateY(-34px) translateZ(30px) rotate(-2.5deg) scale(1.06)!important;box-shadow:0 30px 50px rgba(0,0,0,.55),0 0 34px rgba(56,140,255,.45)}
+@media (hover:none){.ref-folder-card:hover .ref-folder-sheet{transform:none!important}}
 </style>
 </head>
 <body class="bg-[#050816] antialiased selection:bg-[#2864FF] selection:text-white">
@@ -869,11 +878,11 @@ a.pf-btn{text-decoration:none}
                                         <div class="tl-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
                                         <div class="tl-text">
                                             <h4>Soto Saben Yogyakarta</h4>
-                                            <p>Kru Operasional, Kasir &amp; Layanan Pelanggan</p>
+                                            <p>Kru Operasional, Kasir, Layanan Pelanggan &amp; Digital Marketing</p>
                                         </div>
                                         <span class="tl-chip">3 Tahun</span>
                                     </div>
-                                    <p class="tl-desc">Mengelola transaksi kasir harian secara akurat, menjaga kecepatan layanan pelanggan, serta mengoordinasikan stok operasional harian sembari menempuh pendidikan sarjana.</p>
+                                    <p class="tl-desc">Mengelola transaksi kasir harian secara akurat, menjaga kecepatan layanan pelanggan, mengoordinasikan stok operasional harian, serta mengelola promosi digital warung melalui website sembari menempuh pendidikan sarjana.</p>
                                 </div>
                             </div>
                         </div>
@@ -970,11 +979,11 @@ a.pf-btn{text-decoration:none}
                                 <circle cx="168" cy="66" r="7" fill="none" stroke="#e2e8f0" stroke-width="4"/><circle cx="168" cy="66" r="7" fill="none" stroke="#2864EB" stroke-width="4" stroke-dasharray="30 44" stroke-linecap="round" transform="rotate(-90 168 66)"/></g>
                             </svg>
                             <i class="exp-shine"></i>
-                            <span class="exp-chip pfs-chip">2 PROJECT</span>
+                            <span class="exp-chip pfs-chip">3 PROJECT</span>
                         </div>
                         <div class="mt-auto flex items-end justify-between relative z-10">
                             <div>
-                                <p class="text-3xl font-extrabold text-white ab-count" data-count="2" data-suffix="">2</p>
+                                <p class="text-3xl font-extrabold text-white ab-count" data-count="3" data-suffix="">3</p>
                                 <p class="text-xs text-slate-400 font-medium">Projects</p>
                             </div>
                             <span class="text-xs tracking-widest text-slate-500 font-bold">000</span>
@@ -1100,6 +1109,28 @@ a.pf-btn{text-decoration:none}
                                     <button type="button" class="pf-btn" onclick="pfOpen(this)"><span>Details</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></button>
 <a class="pf-btn pf-btn-alt naskah-link" target="_blank" rel="noopener"><span>Baca Naskah</span></a>
 <a class="pf-btn pf-btn-alt naskah-link" download="Naskah_Analisis_Ekonomi_Taliabu_Naufal_Ahnaf.pdf"><span>Unduh PDF</span></a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="pf-card pf-proj" data-tilt style="--i:2" data-lb-tag="DIGITAL MARKETING • KULINER" data-lb-title="Warung Soto Saben: Website Promosi &amp; Branding Digital" data-lb-desc="Website digital marketing untuk Warung Soto Saben dengan tagline &quot;Resep Turun-Temurun&quot;. Halaman ini mengenalkan menu andalan (Soto Campur, Soto Pisah, dan minuman hangat), membangun citra warung yang hangat dan tradisional lewat nuansa warna krem, serta menyediakan jalur WhatsApp langsung untuk pesanan acara. Dibuat responsif untuk HP agar mudah dibuka pelanggan lewat tautan di media sosial dan WhatsApp.">
+                            <div class="pf-visual pf-img"><svg viewBox="0 0 440 220" preserveAspectRatio="xMidYMid slice" font-family="Inter,Arial,sans-serif"><defs><linearGradient id="gSoto" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a3b12"/><stop offset="1" stop-color="#d9822b"/></linearGradient></defs><rect width="440" height="220" fill="url(#gSoto)"/>
+<g fill="none" stroke="#fff" stroke-opacity=".1"><circle cx="370" cy="-10" r="110"/><circle cx="370" cy="-10" r="160"/></g>
+<g fill="none" stroke="#F2ECDF" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"><path d="M64 70c-8-10 8-16 0-28"/><path d="M90 74c-8-10 8-16 0-28"/><path d="M116 70c-8-10 8-16 0-28"/></g>
+<path d="M30 92h116c0 46-26 76-58 76S30 138 30 92z" fill="#F2ECDF"/><rect x="62" y="168" width="52" height="8" rx="4" fill="#F2ECDF" fill-opacity=".7"/>
+<ellipse cx="88" cy="92" rx="58" ry="8" fill="#f6c453"/><g fill="#fff" fill-opacity=".9"><circle cx="70" cy="91" r="4"/><circle cx="96" cy="93" r="4"/><circle cx="110" cy="90" r="3"/></g>
+<rect x="176" y="36" width="228" height="148" rx="14" fill="#F2ECDF"/><rect x="176" y="36" width="228" height="26" rx="14" fill="#e6dcc6"/><rect x="176" y="50" width="228" height="12" fill="#e6dcc6"/>
+<g fill="#b98a58"><circle cx="190" cy="49" r="4"/><circle cx="204" cy="49" r="4"/><circle cx="218" cy="49" r="4"/></g>
+<text x="192" y="88" font-size="14" font-weight="800" fill="#5a2a0c">Warung Soto Saben</text>
+<text x="192" y="104" font-size="8.5" font-weight="700" fill="#b4601c" letter-spacing="1.2">RESEP TURUN-TEMURUN</text>
+<g font-size="9.5" font-weight="700" fill="#5a2a0c"><rect x="192" y="118" width="70" height="24" rx="12" fill="#fff" stroke="#e0c9a0"/><text x="227" y="134" text-anchor="middle">Soto Campur</text><rect x="268" y="118" width="62" height="24" rx="12" fill="#fff" stroke="#e0c9a0"/><text x="299" y="134" text-anchor="middle">Soto Pisah</text><rect x="336" y="118" width="56" height="24" rx="12" fill="#fff" stroke="#e0c9a0"/><text x="364" y="134" text-anchor="middle">Minuman</text></g>
+<rect x="192" y="152" width="200" height="22" rx="11" fill="#1f9d55"/><text x="292" y="167" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">Pesan via WhatsApp</text></svg><span class="pf-tag">DIGITAL MARKETING • KULINER</span></div>
+                            <div class="pf-body">
+                                <h3>Warung Soto Saben: Website Promosi &amp; Branding Digital</h3>
+                                <p>Website digital marketing untuk warung soto: memperkenalkan menu, membangun citra &ldquo;Resep Turun-Temurun&rdquo;, dan memudahkan pesanan acara lewat WhatsApp.</p>
+                                <div class="pf-actions">
+                                    <button type="button" class="pf-btn" onclick="pfOpen(this)"><span>Details</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></button>
+                                    <a class="pf-btn pf-btn-alt" href="https://soto-saben.vercel.app/" target="_blank" rel="noopener noreferrer"><span>Kunjungi Website</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
                                 </div>
                             </div>
                         </article>
@@ -1492,7 +1523,7 @@ a.pf-btn{text-decoration:none}
                 </div>
                 <div class="p-3.5 rounded-xl bg-[#050816] border border-slate-800">
                     <p class="font-bold text-white mb-1">Pengalaman Kerja</p>
-                    <p>Soto Saben Yogyakarta (3 Tahun) — Kru Operasional, Kasir & Layanan Pelanggan.</p>
+                    <p>Soto Saben Yogyakarta (3 Tahun) — Kru Operasional, Kasir, Layanan Pelanggan & Digital Marketing.</p>
                 </div>
                 <div class="p-3.5 rounded-xl bg-[#050816] border border-slate-800">
                     <p class="font-bold text-white mb-1">Sertifikasi</p>
@@ -2116,12 +2147,25 @@ a.pf-btn{text-decoration:none}
 
   // 4. Folder: hitung naik + tilt mengikuti kursor
   const counters=document.querySelectorAll('.ab-count');
+  const reduceCnt=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function runCount(el,delay){
+    cancelAnimationFrame(el._raf); clearTimeout(el._to);
+    const end=+el.dataset.count, suf=el.dataset.suffix||'', D=1700;
+    if(reduceCnt){ el.textContent=end+suf; return; }
+    el.textContent='0'+suf;
+    el._to=setTimeout(()=>{
+      const t0=performance.now();
+      (function f(now){ const p=clamp((now-t0)/D,0,1), v=Math.round(end*(1-Math.pow(1-p,3))); el.textContent=v+suf; if(p<1) el._raf=requestAnimationFrame(f); })(t0);
+    },delay);
+  }
+  /* hitung naik setiap kali folder masuk layar saat scroll; reset ke 0 saat keluar */
   const cio=new IntersectionObserver((es)=>es.forEach(e=>{
-    if(!e.isIntersecting) return; cio.unobserve(e.target);
-    const el=e.target, end=+el.dataset.count, suf=el.dataset.suffix||'', t0=performance.now(), D=1100;
-    (function f(now){ const p=clamp((now-t0)/D,0,1), v=Math.round(end*(1-Math.pow(1-p,3))); el.textContent=v+suf; if(p<1) requestAnimationFrame(f); })(t0);
-  }),{threshold:.6});
-  counters.forEach(c=>{ c.textContent='0'+(c.dataset.suffix||''); cio.observe(c); });
+    const el=e.target.querySelector('.ab-count'); if(!el) return;
+    if(e.isIntersecting) runCount(el, 250+Array.prototype.indexOf.call(e.target.parentElement.children,e.target)*150);
+    else { cancelAnimationFrame(el._raf); clearTimeout(el._to); el.textContent='0'+(el.dataset.suffix||''); }
+  }),{threshold:.45});
+  counters.forEach(c=>{ c.textContent='0'+(c.dataset.suffix||''); });
+  document.querySelectorAll('.ref-folder-card').forEach(c=>cio.observe(c));
 
   document.querySelectorAll('.ref-folder-card').forEach(c=>{
     c.addEventListener('pointermove',e=>{
